@@ -61,13 +61,16 @@ export default function App() {
     let result = BIOGRAPHIES.filter((b) => {
       const matchesCategory =
         selectedCategory === 'All' || b.category === selectedCategory;
-      const q = searchQuery.toLowerCase().trim();
+      const normalize = (s: string) =>
+        s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      const q = normalize(searchQuery.trim());
       const matchesSearch =
         !q ||
-        b.name.toLowerCase().includes(q) ||
-        b.summary.toLowerCase().includes(q) ||
-        b.category.toLowerCase().includes(q) ||
-        b.rawText.toLowerCase().includes(q);
+        normalize(b.name).includes(q) ||
+        normalize(b.docTitle).includes(q) ||
+        normalize(b.summary).includes(q) ||
+        normalize(b.category).includes(q) ||
+        normalize(b.rawText).includes(q);
       return matchesCategory && matchesSearch;
     });
 
@@ -154,7 +157,7 @@ export default function App() {
               <Compass className="w-3.5 h-3.5" />
               <span>Permanent Archival Collection</span>
               <span aria-hidden="true" className="text-stone-300">·</span>
-              <span>44 Unabridged Biographies</span>
+              <span>{BIOGRAPHIES.length} Unabridged Biographies</span>
             </div>
             <h1 className="font-serif text-3xl sm:text-5xl lg:text-5xl font-bold text-stone-900 tracking-tight leading-tight">
               A Gallery of Remarkable Lives

@@ -66,7 +66,7 @@ export const Footer: React.FC<FooterProps> = ({ totalCount, onSelectCategory, on
 
         <div className="mt-8 pt-6 border-t border-stone-200/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-stone-400">
           <p>© {new Date().getFullYear()} Historical Biographies Archive. Educational and historical resource.</p>
-          <p>44 Historical Profiles · Verified Transcriptions</p>
+          <p>{totalCount} Historical Profiles · Verified Transcriptions</p>
         </div>
       </div>
     </footer>
